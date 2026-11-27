@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090909" />
+    <meta name="description" content="An interactive experiment in characters, motion, and possibility. Explore a living ASCII universe made with Three.js and GSAP." />
+    <title>ThreeAsciiJs — Small characters. Infinite possibilities.</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090909'/%3E%3Ctext x='32' y='45' font-size='48' text-anchor='middle' fill='white'%3E✳%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="field" aria-hidden="true"></div>
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="header">
+      <a href="#origin" class="brand" aria-label="ThreeAsciiJs home"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 2v36M2 20h36M7.3 7.3l25.4 25.4M7.3 32.7L32.7 7.3"/><circle cx="20" cy="20" r="11"/></g></svg><span>ThreeAsciiJs</span></a>
+      <nav aria-label="Main navigation"><a class="nav-link" href="#manifesto">The manifesto</a><button class="nav-link" id="playground-toggle" aria-expanded="false" aria-controls="playground">Playground <span class="tiny-plus">+</span></button></nav>
+      <div class="header-right"><span class="header-note">An ongoing experiment</span><button id="theme-toggle" class="icon-button" aria-label="Switch to day mode" title="Switch to day mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.2A8.5 8.5 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z"/></svg></button></div>
+    </header>
+    <main>
+      <section id="origin" class="scene hero" data-stage="0" aria-labelledby="hero-title">
+        <div class="scene-content"><div class="copy hero-copy">
+          <h1 id="hero-title"><span class="line"><span>Small characters.</span></span><span class="line"><span>Infinite <em>possibilities.</em></span></span></h1>
+          <a class="text-link explore" href="#manifesto" aria-label="Scroll to explore"><span class="scroll-glyph" aria-hidden="true">↓</span></a>
+        </div></div>
+      </section>
+      <section id="manifesto" class="scene" data-stage="1" aria-labelledby="manifesto-title"><div class="scene-content caption-scene"><div class="copy caption">
+        <h2 id="manifesto-title">Less material. <em>More meaning.</em></h2>
+      </div></div></section>
+      <section id="form" class="scene" data-stage="2" aria-labelledby="form-title"><div class="scene-content caption-scene"><div class="copy caption">
+        <h2 id="form-title">Nothing added. <em>Everything changed.</em></h2>
+      </div></div></section>
+      <section id="connection" class="scene" data-stage="3" aria-labelledby="connection-title"><div class="scene-content caption-scene"><div class="copy caption">
+        <h2 id="connection-title">A little closer. <em>A new possibility.</em></h2>
+      </div></div></section>
+      <section id="system" class="scene" data-stage="4" aria-labelledby="system-title"><div class="scene-content caption-scene"><div class="copy caption">
+        <h2 id="system-title">An idea becomes <em>an ecosystem.</em></h2>
+      </div></div></section>
+      <section id="return" class="scene final-scene" data-stage="5" aria-labelledby="return-title"><div class="scene-content"><div class="copy final-copy">
+        <h2 id="return-title">There is no <em>final form.</em></h2><button id="restart" class="restart-button">Once more <span aria-hidden="true">↺</span></button>
+      </div><footer><a class="footer-brand" href="#origin">ThreeAsciiJs</a><span>BUILT TO BE PLAYED WITH.</span></footer></div></section>
+    </main>
+    <div class="field-status" aria-hidden="true"><span class="status-cross">+</span><span id="shape-label">VORTEX FIELD</span><span class="status-separator">/</span><span id="particle-label">32,000 CHARACTERS</span></div>
+    <aside id="playground" class="playground" aria-labelledby="playground-title" inert><div class="panel-heading"><div><p class="eyebrow">MAKE A LITTLE CHAOS</p><h3 id="playground-title">Your field. Your rules.</h3></div><button id="close-playground" class="icon-button" aria-label="Close playground">×</button></div><label for="speed">Motion <output id="speed-value">1.0×</output></label><input id="speed" type="range" min="0" max="3" step="0.1" value="1"><label for="density">Characters <output id="density-value">32,000</output></label><input id="density" type="range" min="6000" max="48000" step="1000" value="32000"><label for="force">Cursor influence <output id="force-value">1.0×</output></label><input id="force" type="range" min="0" max="3" step="0.1" value="1"><div class="panel-actions"><button id="pause" aria-pressed="false">Pause motion</button><button id="reset">Reset field</button></div><p class="panel-footnote">Move your cursor through the characters.<br>Scroll to discover a different form.</p></aside>
+    <p id="render-error" role="alert" hidden>This experiment needs WebGL. Please enable hardware acceleration and reload to explore the ASCII field.</p>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
